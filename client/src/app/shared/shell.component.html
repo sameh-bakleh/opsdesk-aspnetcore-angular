@@ -1,0 +1,72 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    [mode]="sidenavMode()"
+    [opened]="sidenavOpened()"
+    class="shell-nav"
+    (closedStart)="sidenavOpened.set(false)">
+    <div class="brand">
+      <div class="brand-icon">OD</div>
+      <div>
+        <div class="brand-name">OpsDesk</div>
+        <div class="brand-tag">Operations</div>
+      </div>
+    </div>
+
+    <mat-nav-list class="nav-list">
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active" (click)="closeNavOnMobile()">
+        <mat-icon matListItemIcon>space_dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/clients" routerLinkActive="active" (click)="closeNavOnMobile()">
+        <mat-icon matListItemIcon>domain</mat-icon>
+        <span matListItemTitle>Clients</span>
+      </a>
+      <a mat-list-item routerLink="/tickets" routerLinkActive="active" (click)="closeNavOnMobile()">
+        <mat-icon matListItemIcon>confirmation_number</mat-icon>
+        <span matListItemTitle>Tickets</span>
+      </a>
+      @if (auth.isAdmin()) {
+        <a mat-list-item routerLink="/users" routerLinkActive="active" (click)="closeNavOnMobile()">
+          <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
+          <span matListItemTitle>Users</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="nav-footer">
+      <div class="nav-user">
+        <span class="avatar">{{ userInitials() }}</span>
+        <div class="nav-user-text">
+          <span class="email">{{ auth.currentUser()?.email }}</span>
+          <span class="role">{{ auth.currentUser()?.role }}</span>
+        </div>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell-content">
+    <header class="topbar">
+      <button mat-icon-button class="menu-btn hide-desktop" (click)="toggleNav()" aria-label="Toggle navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div class="topbar-title">
+        <span class="title">Operations Console</span>
+        <span class="subtitle hide-mobile">Client & ticket management</span>
+      </div>
+      <span class="spacer"></span>
+      <mat-chip-set class="hide-mobile">
+        <mat-chip highlighted>{{ auth.currentUser()?.role }}</mat-chip>
+      </mat-chip-set>
+      <button mat-stroked-button class="logout-btn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span class="hide-mobile">Logout</span>
+      </button>
+    </header>
+
+    <main class="content page-enter">
+      <div class="ops-page">
+        <router-outlet />
+      </div>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

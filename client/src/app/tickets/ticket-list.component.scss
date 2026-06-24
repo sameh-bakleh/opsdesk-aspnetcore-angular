@@ -1,0 +1,14 @@
+@import '../clients/client-list.component.scss';
+
+.cell-primary {
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+  .cell-primary {
+    max-width: 140px;
+  }
+}

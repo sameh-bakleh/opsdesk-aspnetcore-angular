@@ -1,0 +1,152 @@
+@use '@angular/material' as mat;
+
+:root {
+  --ops-primary: #4f46e5;
+  --ops-primary-dark: #3730a3;
+  --ops-primary-light: #818cf8;
+  --ops-accent: #06b6d4;
+  --ops-surface: #ffffff;
+  --ops-surface-muted: #f8fafc;
+  --ops-border: #e2e8f0;
+  --ops-text: #0f172a;
+  --ops-text-muted: #64748b;
+  --ops-success: #10b981;
+  --ops-warning: #f59e0b;
+  --ops-danger: #ef4444;
+  --ops-info: #3b82f6;
+  --ops-radius: 14px;
+  --ops-radius-sm: 10px;
+  --ops-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --ops-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+  --ops-nav-width: 260px;
+  --ops-topbar-height: 64px;
+  --ops-font: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ops-font);
+  background: var(--ops-surface-muted);
+  color: var(--ops-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ops-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--ops-primary-dark);
+  }
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+// Material overrides
+.mat-mdc-card {
+  border-radius: var(--ops-radius) !important;
+  border: 1px solid var(--ops-border);
+  box-shadow: var(--ops-shadow) !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ops-page {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ops-panel {
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  border-radius: var(--ops-radius);
+  box-shadow: var(--ops-shadow);
+  overflow: hidden;
+}
+
+.ops-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mat-mdc-table {
+  min-width: 640px;
+}
+
+.mat-mdc-row {
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(79, 70, 229, 0.04) !important;
+  }
+}
+
+.ops-dialog .mat-mdc-dialog-surface {
+  border-radius: var(--ops-radius) !important;
+  padding: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}

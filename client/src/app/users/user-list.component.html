@@ -1,0 +1,81 @@
+<div @pageFadeIn>
+  <app-page-header
+    eyebrow="Admin"
+    title="Users"
+    subtitle="Manage team access with Admin and Agent roles.">
+  </app-page-header>
+
+  <app-error-banner [message]="error"></app-error-banner>
+
+  <mat-card appearance="outlined" class="create-card ops-panel">
+    <mat-card-header>
+      <mat-card-title>Create user</mat-card-title>
+      <mat-card-subtitle>Add a new team member to OpsDesk</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="createUser()" class="create-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+          @if (fieldError('email')) { <mat-error>{{ fieldError('email') }}</mat-error> }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" />
+          @if (fieldError('password')) { <mat-error>{{ fieldError('password') }}</mat-error> }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role">
+            <mat-option value="Admin">Admin</mat-option>
+            <mat-option value="Agent">Agent</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          <mat-icon>person_add</mat-icon>
+          Create
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (loading) {
+    <app-loading message="Loading users..."></app-loading>
+  } @else {
+    <div class="ops-panel table-panel">
+      @if (users.length === 0) {
+        <app-empty-state icon="group" title="No users yet" message="Create the first team member above." />
+      } @else {
+        <div class="ops-table-wrap">
+          <table mat-table [dataSource]="users" class="full-width">
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>Email</th>
+              <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+            </ng-container>
+            <ng-container matColumnDef="role">
+              <th mat-header-cell *matHeaderCellDef>Role</th>
+              <td mat-cell *matCellDef="let row">
+                <app-status-badge [label]="row.role" kind="role" />
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef class="hide-mobile">Created</th>
+              <td mat-cell *matCellDef="let row" class="hide-mobile">{{ row.createdAt | date: 'medium' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row">
+                <button mat-icon-button color="warn" (click)="deleteUser(row)" aria-label="Delete user">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+      }
+    </div>
+  }
+</div>

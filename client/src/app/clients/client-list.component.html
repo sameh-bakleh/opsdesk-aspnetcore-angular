@@ -1,0 +1,122 @@
+<div @pageFadeIn>
+  <app-page-header
+    eyebrow="CRM"
+    title="Clients"
+    subtitle="Search, filter, and manage your customer accounts.">
+    <button mat-flat-button color="primary" routerLink="/clients/new">
+      <mat-icon>add</mat-icon>
+      New client
+    </button>
+  </app-page-header>
+
+  <app-error-banner [message]="error"></app-error-banner>
+
+  <mat-expansion-panel class="filters-panel" expanded>
+    <mat-expansion-panel-header>
+      <mat-panel-title>
+        <mat-icon>tune</mat-icon>
+        Filters & sorting
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <form class="filters" [formGroup]="filters" (ngSubmit)="applyFilters()">
+      <mat-form-field appearance="outline">
+        <mat-label>Search</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput formControlName="search" placeholder="Name, company, email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Active</mat-label>
+        <mat-select formControlName="active">
+          <mat-option value="">All</mat-option>
+          <mat-option value="true">Active</mat-option>
+          <mat-option value="false">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Sort by</mat-label>
+        <mat-select formControlName="sortBy">
+          <mat-option value="name">Name</mat-option>
+          <mat-option value="company">Company</mat-option>
+          <mat-option value="createdAt">Created</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Direction</mat-label>
+        <mat-select formControlName="sortDir">
+          <mat-option value="asc">Ascending</mat-option>
+          <mat-option value="desc">Descending</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="filter-actions">
+        <button mat-flat-button color="primary" type="submit">Apply</button>
+        <button mat-stroked-button type="button" (click)="clearFilters()">Reset</button>
+      </div>
+    </form>
+  </mat-expansion-panel>
+
+  @if (loading) {
+    <app-loading message="Loading clients..."></app-loading>
+  } @else if (page) {
+    <div class="ops-panel table-panel">
+      @if (page.items.length === 0) {
+        <app-empty-state icon="domain" title="No clients found" />
+      } @else {
+        <div class="ops-table-wrap">
+          <table mat-table [dataSource]="page.items" class="full-width">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="cell-primary">{{ row.name }}</div>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="company">
+              <th mat-header-cell *matHeaderCellDef>Company</th>
+              <td mat-cell *matCellDef="let row">{{ row.company }}</td>
+            </ng-container>
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef class="hide-mobile">Email</th>
+              <td mat-cell *matCellDef="let row" class="hide-mobile">{{ row.email }}</td>
+            </ng-container>
+            <ng-container matColumnDef="phone">
+              <th mat-header-cell *matHeaderCellDef class="hide-mobile">Phone</th>
+              <td mat-cell *matCellDef="let row" class="hide-mobile">{{ row.phone }}</td>
+            </ng-container>
+            <ng-container matColumnDef="isActive">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let row">
+                <app-status-badge [label]="row.isActive ? 'Active' : 'Inactive'" kind="active" />
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row" class="actions-cell">
+                <button mat-icon-button [routerLink]="['/clients', row.id, 'edit']" aria-label="Edit client">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteClient(row)" aria-label="Delete client">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+
+        <mat-paginator
+          [length]="page.totalCount"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="[5, 10, 25]"
+          (page)="onPage($event)">
+        </mat-paginator>
+      }
+    </div>
+  }
+</div>

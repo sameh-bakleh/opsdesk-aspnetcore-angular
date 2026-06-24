@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+*.sln.docstates
+
+# .NET
+**/bin/
+**/obj/
+**/out/
+*.log
+*.userprefs
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+.npm/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+!.env.example
+
+# Docker
+**/data/
+
+# Test results
+TestResults/
+coverage/
+*.trx
+
+# SQL Server data volume
+sqlserver-data/

@@ -1,0 +1,57 @@
+<div @pageFadeIn>
+  <app-page-header
+    [eyebrow]="isEdit() ? 'Edit' : 'Create'"
+    [title]="isEdit() ? 'Edit client' : 'New client'"
+    [subtitle]="isEdit() ? 'Update account details and contact information.' : 'Add a new customer account to OpsDesk.'">
+    <button mat-stroked-button routerLink="/clients">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+  </app-page-header>
+
+  <app-error-banner [message]="error"></app-error-banner>
+
+  <mat-card appearance="outlined" class="form-card ops-panel">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+          @if (fieldError('name')) { <mat-error>{{ fieldError('name') }}</mat-error> }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Company</mat-label>
+          <input matInput formControlName="company" />
+          @if (fieldError('company')) { <mat-error>{{ fieldError('company') }}</mat-error> }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" />
+          @if (fieldError('email')) { <mat-error>{{ fieldError('email') }}</mat-error> }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput formControlName="phone" />
+          @if (fieldError('phone')) { <mat-error>{{ fieldError('phone') }}</mat-error> }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-row">
+          <mat-label>Notes</mat-label>
+          <textarea matInput rows="4" formControlName="notes"></textarea>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="isActive" class="full-row">Active account</mat-checkbox>
+
+        <div class="actions full-row">
+          <button mat-stroked-button type="button" routerLink="/clients">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+            @if (saving) { Saving... } @else { Save client }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

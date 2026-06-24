@@ -1,0 +1,66 @@
+<div class="login-page">
+  <div class="login-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <section class="login-hero" @pageFadeIn>
+    <div class="hero-badge">Internal ops platform</div>
+    <h1>Manage clients and support tickets in one place.</h1>
+    <p>Track issues, assign agents, and keep client operations organized with a clean workflow built for support teams.</p>
+    <ul class="hero-features">
+      <li><mat-icon>verified</mat-icon> Role-based access</li>
+      <li><mat-icon>bolt</mat-icon> Fast filtering & search</li>
+      <li><mat-icon>insights</mat-icon> Live dashboard metrics</li>
+    </ul>
+  </section>
+
+  <mat-card class="login-card" @pageFadeIn>
+    <mat-card-header>
+      <mat-card-title>Welcome back</mat-card-title>
+      <mat-card-subtitle>Sign in to OpsDesk</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <app-error-banner [message]="error"></app-error-banner>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput formControlName="email" type="email" autocomplete="username" />
+          @if (errorMessage('email')) {
+            <mat-error>{{ errorMessage('email') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          @if (errorMessage('password')) {
+            <mat-error>{{ errorMessage('password') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" class="submit-btn" type="submit" [disabled]="loading">
+          @if (loading) {
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Signing in...</span>
+          } @else {
+            <ng-container>
+              <span>Sign in</span>
+              <mat-icon>arrow_forward</mat-icon>
+            </ng-container>
+          }
+        </button>
+      </form>
+
+      <p class="demo-hint">Demo: admin&#64;opsdesk.local / Admin123!</p>
+    </mat-card-content>
+  </mat-card>
+</div>
